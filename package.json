@@ -1,0 +1,64 @@
+{
+  "name": "react-spreadsheet-filter",
+  "version": "0.1.0",
+  "description": "Excel-like column filter for React with search, select all and cursor-based lazy loading",
+  "license": "MIT",
+  "author": "Haripriya D",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "react",
+    "filter",
+    "excel",
+    "table",
+    "datagrid"
+  ],
+  "scripts": {
+    "build": "tsup && tailwindcss -i src/styles.css -o dist/styles.css --minify",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_GITHUB_USERNAME/react-spreadsheet-filter.git"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/react-spreadsheet-filter#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR_GITHUB_USERNAME/react-spreadsheet-filter/issues"
+  }
+}
