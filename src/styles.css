@@ -1,0 +1,19 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./SpreadsheetFilter.tsx";
+
+/* Default colours. Override any of these in your own :root. */
+:where(:root) {
+  --bg: #ffffff; --surface: #ffffff; --s2: #f1f5f9;
+  --b: #e2e8f0; --b2: #cbd5e1;
+  --tx: #0f172a; --tx-muted: #64748b; --dim: #94a3b8;
+}
+
+/* Small reset limited to this component (Tailwind preflight is not shipped). */
+@layer base {
+  :where(.rsf), :where(.rsf) :where(*) { box-sizing: border-box; margin: 0; }
+  :where(button.rsf), :where(.rsf) :where(button, input) { font: inherit; border: 0 solid; }
+  :where(button.rsf), :where(.rsf) :where(button) { background: transparent; padding: 0; color: inherit; }
+  :where(.rsf) :where(input[type="search"]) { border-width: 1px; }
+}
