@@ -1,7 +1,3 @@
-# react-spreadsheet-filter
-set -eo pipefail
-cd /home/claude/spreadsheet-filter
-cat > README.md <<'E'
 # React Spreadsheet Filter
 
 An Excel-like column filter component for React with full TypeScript support.
@@ -14,8 +10,8 @@ An Excel-like column filter component for React with full TypeScript support.
 
 - 🔍 **Search** - find options as you type
 - ✅ **Select All** - tick or untick from one checkbox
-- ♾� **Lazy loading** - cursor-based pagination on scroll
-- 🎛� **Two triggers** - column header icon or filter bar button
+- ♾️ **Lazy loading** - cursor-based pagination on scroll
+- 🎛️ **Two triggers** - column header icon or filter bar button
 - 🎨 **Themeable** - colors through CSS variables
 - 💪 **TypeScript** - type definitions included
 
@@ -37,11 +33,49 @@ const options = [
   { value: 'closed', label: 'Closed' },
 ];
 
-… (+56 more rows)
-Response
-≈ tailwindcss v4.3.5
+export function Example() {
+  const [selected, setSelected] = useState<string[]>([]);
+  return (
+    <SpreadsheetFilter
+      label="Status"
+      options={options}
+      selectedValues={selected}
+      onApply={setSelected}
+      trigger="button"
+    />
+  );
+}
+```
 
-Done in 141ms
-ESM ⚡ Build success in 18ms
-CJS ⚡ Build success in 18ms
-DTS ⚡ Build success in 783ms
+An empty array from `onApply` means "no filter".
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | required | Column name |
+| `selectedValues` | `string[]` | required | Applied values |
+| `onApply` | `(values: string[]) => void` | required | Called on Apply |
+| `options` | `{ value, label }[]` | `[]` | Static options |
+| `loadOptions` | `(query, cursor) => Promise<{ options, nextCursor? }>` | - | Server-side options |
+| `onClearAll` | `() => void` | calls `onApply([])` | Called on Clear All |
+| `trigger` | `'icon' \| 'button'` | `'icon'` | Trigger style |
+| `className` | `string` | `''` | Button trigger classes |
+| `placeholder` | `string` | `All {label}s` | Button text when empty |
+| `selectionLabel` | `(count) => string` | `{count} selected` | Button text when filtered |
+
+Keep `options`, `loadOptions` and `selectedValues` stable (state, `useMemo`,
+`useCallback` or constants).
+
+## Theming
+
+Override `--bg --surface --s2 --b --b2 --tx --tx-muted --dim` in your `:root`.
+
+## Known limitation
+
+With `loadOptions`, unticking an item before all pages are loaded applies only
+the other loaded values.
+
+## License
+
+MIT
