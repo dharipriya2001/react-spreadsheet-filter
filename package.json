@@ -63,12 +63,9 @@
     "tsup": "^9.0.0",
     "typescript": "^5.9.3"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/dharipriya2001/react-spreadsheet-filter.git"
-  },
-  "homepage": "https://github.com/dharipriya2001/react-spreadsheet-filter#readme",
-  "bugs": {
-    "url": "https://github.com/dharipriya2001/react-spreadsheet-filter/issues"
-  }
+"repository": {
+  "type": "git",
+  "url": "https://github.com/dharipriya2001/react-spreadsheet-filter.git"
+},
+"homepage": "https://github.com/dharipriya2001/react-spreadsheet-filter#readme"
 }
