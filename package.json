@@ -29,10 +29,20 @@
   ],
   "keywords": [
     "react",
+    "react-component",
+    "typescript",
     "filter",
+    "column-filter",
+    "table-filter",
     "excel",
-    "table",
-    "datagrid"
+    "excel-filter",
+    "spreadsheet",
+    "datagrid",
+    "data-table",
+    "multiselect",
+    "dropdown-filter",
+    "lazy-loading",
+    "pagination"
   ],
   "scripts": {
     "build": "tsup && tailwindcss -i src/styles.css -o dist/styles.css --minify",
